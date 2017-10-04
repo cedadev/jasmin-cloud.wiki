@@ -9,10 +9,10 @@ In particular, we want the following to be controlled exclusively by the cloud a
   * Available images
   * Networking and VM startup
 
-The last of these constraints in particular places certain requirements on the way the underlying cloud platform, and any projects (tenancies, organisations, etc.) created on it, are configured. These requirements are discussed in details on other pages of this wiki (see [Implementations](#implementations) below).
+The last of these constraints in particular places certain requirements on the way the underlying cloud platform, and any projects (tenancies, organisations, etc.) created on it, are configured. These requirements are discussed in details on other pages of this wiki (see [Available providers](#available-providers) below).
 
 The functionality exposed by the JASMIN Cloud API is defined in a series of interfaces that live in the [jasmin_cloud.provider.base module](https://github.com/cedadev/jasmin-cloud/blob/master/jasmin_cloud/provider/base.py). While this should allow an adapter to be written for other cloud platforms, currently the only concrete implementation is for [Openstack](https://www.openstack.org/).
 
-## Implementations
+## Available providers
 
   * [[Openstack|Cloud Providers: Openstack]]
