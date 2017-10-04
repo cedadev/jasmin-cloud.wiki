@@ -10,7 +10,7 @@ All API endpoints other than `authenticate` require authentication, and all
 tenancy endpoints require the authenticated user to belong to the requested
 tenancy. To begin browsing the API, submit a valid JASMIN username and password
 that belongs to at least one tenancy using the
-[authenticate endpoint](https://jasmin-ref-portal01.jc.rl.ac.uk/api/session/).
+[authenticate endpoint](https://jasmin-ref-portal01.jc.rl.ac.uk/api/authenticate/).
 
 Currently, the only authentication mechanism supported by the JASMIN Cloud API is
 session cookies. This means that any HTTP client you use to access the API must
