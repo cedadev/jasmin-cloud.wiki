@@ -15,7 +15,7 @@ The following networking configuration is required for each project:
 All machines provisioned in a project will be attached to the network in (2) as their primary network. The [network is located](https://github.com/cedadev/jasmin-cloud/blob/master/jasmin_cloud/provider/openstack.py#L399) by finding the network attached to the first port where `device_owner = 'network:router_interface'`. This is only guaranteed to find the network from (2) if (1), (4) and (5) are true.
 
 
-## Image configuration
+## Image configuration
 
 The following pieces of metadata can be set on an image. If they are not set, the default is used instead.
 
