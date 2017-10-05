@@ -37,6 +37,6 @@ Instead, this functionality is either not permitted or implemented transparently
 
 The functionality exposed by the JASMIN Cloud API is defined in a series of interfaces that live in the [jasmin_cloud.provider.base module](https://github.com/cedadev/jasmin-cloud/blob/master/jasmin_cloud/provider/base.py). The officially supported providers are [listed below](#supported-providers), but it should be possible to write an adapter for other providers. If you do, let us know!
 
-## Available providers
+## Supported providers
 
   * [[Openstack|Cloud Providers: Openstack]]
