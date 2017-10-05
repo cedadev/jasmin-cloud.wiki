@@ -25,3 +25,5 @@ The following pieces of metadata can be set on an image. If they are not set, th
 | `jasmin:nat_allowed` | Indicates if machines provisioned from the image are permitted to have an external IP. Should be either `0` (not allowed) or `1` (allowed). | `1` |
 
 This metadata can be set in the Horizon UI by navigating to the image list and selecting "Update Metadata" for the image. In the resulting dialog, enter the metadata name in the box labelled "Custom" under "Available Metadata" and click "+". This will cause an entry to appear in the "Existing Metadata" section, where you can enter a value. Once you are happy click "Save".
+
+![Setting Openstack Image Metadata](openstack-image-metadata.gif)
