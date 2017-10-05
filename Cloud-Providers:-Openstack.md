@@ -21,9 +21,22 @@ The following pieces of metadata can be set on an image. If they are not set, th
 
 | Name | Description | Default |
 | --- | --- | --- |
-| `jasmin:host_type` | The host type that the image is for. This is passed to the activator script (see below).<br><br>This is useful if you want to use the same activator script in multiple images with only slight changes in behaviour. | `UNKNOWN` |
+| `jasmin:host_type` | The host type that the image is for. This is passed to the [activator script](#activator-script).<br><br>This is useful if you want to use the same activator script in multiple images with only slight changes in behaviour. | `UNKNOWN` |
 | `jasmin:nat_allowed` | Indicates if machines provisioned from the image are permitted to have an external IP. Should be either `0` (not allowed) or `1` (allowed). | `1` |
 
 This metadata can be set in the Horizon UI by navigating to the image list and selecting "Update Metadata" for the image. In the resulting dialog, enter the metadata name in the box labelled "Custom" under "Available Metadata" and click "+". This will cause an entry to appear in the "Existing Metadata" section, where you can enter a value. Once you are happy click "Save".
 
 ![Setting Openstack Image Metadata](openstack-image-metadata.gif)
+
+### Activator script
+
+Each image for use with the JASMIN Cloud API should have an "activator script" baked into it that performs image-specific setup tasks. This script is called by the [cloud-init script}(https://github.com/cedadev/jasmin-cloud/blob/master/jasmin_cloud/provider/openstack.py#L506) that is supplied as user data when a machine is deployed through the JASMIN Cloud API.
+
+This script should live at `/usr/local/bin/os-activator.sh`, and receives the following arguments (in the listed order):
+
+| Name | Description |
+| --- | --- |
+| `ssh_key` | The SSH public key of the user that deployed the machine. |
+| `tenancy` | The name of the tenancy that the machine is deployed in. |
+| `vm_type` | The type of the machine. This is the value of the `jasmin:host_type` metadata for the image being used (see above). |
+| `uuid` | A randomly allocated UUID for the machine. |
