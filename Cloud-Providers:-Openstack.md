@@ -30,7 +30,7 @@ This metadata can be set in the Horizon UI by navigating to the image list and s
 
 ### Activator script
 
-Each image for use with the JASMIN Cloud API should have an "activator script" baked into it that performs image-specific setup tasks. This script is called by the [cloud-init script}(https://github.com/cedadev/jasmin-cloud/blob/master/jasmin_cloud/provider/openstack.py#L506) that is supplied as user data when a machine is deployed through the JASMIN Cloud API.
+Each image for use with the JASMIN Cloud API should have an "activator script" baked into it that performs image-specific setup tasks. This script is called by the [cloud-init script](https://github.com/cedadev/jasmin-cloud/blob/master/jasmin_cloud/provider/openstack.py#L506) that is supplied as user data when a machine is deployed through the JASMIN Cloud API.
 
 This script should live at `/usr/local/bin/os-activator.sh`, and receives the following arguments (in the listed order):
 
